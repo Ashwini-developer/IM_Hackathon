@@ -1,0 +1,11 @@
+invoice_id,issue_key,status,summary
+INV-20041,FIN-481,OPEN,Pricing discrepancy after discount deployment
+INV-20452,FIN-482,OPEN,Tax mismatch for customer account
+INV-20981,FIN-483,OPEN,Missing rebate credit
+INV-20331,FIN-484,CLOSED,Vendor deal terms verified
+INV-21567,FIN-485,OPEN,Pricing discount variance
+INV-21892,FIN-486,OPEN,Tax mismatch investigation
+INV-22103,FIN-487,OPEN,Missing rebate credit
+INV-22418,FIN-488,CLOSED,Vendor deal terms verified
+INV-22745,FIN-489,OPEN,Recent discount regression
+INV-23011,FIN-490,OPEN,Tax calculation regression

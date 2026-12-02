@@ -1,0 +1,11 @@
+rule_id,invoice_id,rule_name,expected,actual,result
+BR-1,INV-20041,Discount,15%,10%,VARIANCE
+BR-2,INV-20452,Tax,8.2%,10.2%,VARIANCE
+BR-3,INV-20981,Rebate,Applied,Missing,VARIANCE
+BR-4,INV-20331,Vendor Deal,12%,12%,MATCH
+BR-5,INV-21567,Discount,12%,8%,VARIANCE
+BR-6,INV-21892,Tax,8.2%,11.5%,VARIANCE
+BR-7,INV-22103,Rebate,Applied,Missing,VARIANCE
+BR-8,INV-22418,Vendor Deal,14%,14%,MATCH
+BR-9,INV-22745,Discount,15%,9%,VARIANCE
+BR-10,INV-23011,Tax,8.2%,10.2%,VARIANCE

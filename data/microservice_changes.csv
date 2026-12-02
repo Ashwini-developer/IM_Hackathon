@@ -1,0 +1,11 @@
+invoice_id,service,commit_id,deployed_at,change_summary,code_defect
+INV-20041,discount-service,a4f22d9,2026-11-30,Discount calculation changed,true
+INV-20452,tax-engine,b73c210,2026-11-28,Tax calculation changed,false
+INV-20981,rebate-service,c81d6a2,2026-11-29,Rebate handling changed,true
+INV-20331,deal-service,d91f408,2026-11-20,Deal terms matched,false
+INV-21567,discount-service,e81f102,2026-11-27,Discount rule changed,true
+INV-21892,tax-engine,f72d901,2026-11-25,No new tax defect identified,false
+INV-22103,rebate-service,g63c817,2026-11-24,Rebate workflow changed,true
+INV-22418,deal-service,h54b704,2026-11-23,Deal terms matched,false
+INV-22745,discount-service,i45a611,2026-12-01,Discount calculation changed,true
+INV-23011,tax-engine,j36z502,2026-11-26,Tax calculation changed,true

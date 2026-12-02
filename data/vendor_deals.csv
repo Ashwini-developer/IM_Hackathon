@@ -1,0 +1,11 @@
+invoice_id,deal_id,expected_terms,actual_terms,status
+INV-20041,DEAL-88,15% Discount,10% Discount,MISMATCH
+INV-20452,DEAL-42,Standard Tax,Standard Tax,MATCH
+INV-20981,DEAL-61,Rebate Applied,Rebate Missing,MISMATCH
+INV-20331,DEAL-35,12% Discount,12% Discount,MATCH
+INV-21567,DEAL-101,12% Discount,8% Discount,MISMATCH
+INV-21892,DEAL-102,Standard Tax,Standard Tax,MATCH
+INV-22103,DEAL-103,Rebate Applied,Rebate Missing,MISMATCH
+INV-22418,DEAL-104,14% Discount,14% Discount,MATCH
+INV-22745,DEAL-105,15% Discount,9% Discount,MISMATCH
+INV-23011,DEAL-106,Standard Tax,Standard Tax,MATCH

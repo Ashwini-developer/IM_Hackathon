@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARC LedgerGuard — Invoice Investigation</title>
+<style>
+:root{--navy:#172b4d;--blue:#3b82f6;--bg:#f4f6fa;--ink:#172033;--muted:#667085;--line:#e3e8ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:20px clamp(18px,4vw,44px)}.brand{display:flex;align-items:center;gap:12px}.mark{background:#29466d;border-radius:10px;padding:10px;font-size:22px}.brand small{display:block;color:#cbd5e1}
+nav{display:flex;gap:18px;margin-top:20px;flex-wrap:wrap}nav a{color:#dbeafe;text-decoration:none;font-weight:600}.head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}h1{margin:0;font-size:26px}h2{font-size:17px;margin:0}h3{font-size:14px;margin:0}p{margin:5px 0;color:var(--muted)}
+main{max-width:1350px;margin:auto;padding:24px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.queue{display:grid;gap:9px;margin-top:14px}.item{display:block;text-align:left;width:100%;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:12px;background:white}.item.active{border-color:#3b82f6;background:#eff6ff}.item b{display:block}.item small{color:var(--muted)}.amt{float:right;font-weight:700}.tag{font-size:11px;border-radius:20px;padding:4px 9px;background:#fff1dc;color:#9a5b00;display:inline-block}.tag.red{background:#fee2e2;color:#b42318}.tag.green{background:#dcfce7;color:#166534}.details{display:grid;gap:16px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:#f7f9fc;border-radius:10px;padding:12px}.metric small{display:block;color:var(--muted);font-size:11px}.metric b{display:block;margin-top:5px}.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:16px 0}.tab{border:0;border-radius:0;background:transparent;padding:10px 12px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent}.tab.active{color:#2563eb;border-bottom-color:#2563eb;font-weight:700}.content{min-height:190px}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:#f7f9fc;border-radius:10px;padding:14px}.panel p{font-size:13px}.table{width:100%;border-collapse:collapse;margin-top:10px}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.table th{font-size:11px;color:var(--muted)}.bad{color:#b42318;font-weight:700}.good{color:#15803d;font-weight:700}.flow{display:grid;justify-items:center;gap:8px;margin:16px 0}.node{border:1px solid #cbd5e1;background:white;border-radius:9px;padding:10px 16px;text-align:center;min-width:190px}.arrow{color:#94a3b8}.govern{border-left:4px solid #3b82f6}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}button{font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:white;cursor:pointer;font-weight:600}.primary{background:#2563eb;color:white;border-color:#2563eb}.notice{margin-top:12px;background:#eff6ff;border-radius:9px;padding:12px;color:#1e40af}.muted{color:var(--muted);font-size:12px}.status{margin-top:12px;padding:12px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;color:#166534}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:14px}.summary{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}
+@media(max-width:480px){.summary{grid-template-columns:1fr 1fr}.card{padding:14px}h1{font-size:22px}}
+</style></head>
+<body>
+<header>
+ <div class="brand"><div class="mark">◈</div><div><b>ARC LedgerGuard</b><small>Governed Invoice Dispute Triage</small></div></div>
+ <nav><a href="ledgerguard-dashboard.html">← Executive Dashboard</a><a href="#reconciliation">Reconciliation</a><a href="#lineage">Knowledge Graph</a><a href="#approval">Governance & Approval</a></nav>
+ <div class="head"><div><h1>Invoice Investigation Workspace</h1><div style="color:#cbd5e1">Evidence-led triage and human approval</div></div><span class="tag">Demo environment</span></div>
+</header>
+<main>
+ <aside class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Dispute queue</h2><span class="tag">4 open</span></div><p>Choose an invoice to investigate</p>
+  <div class="queue" id="queue"></div><p class="muted">Sample records for demonstration.</p>
+ </aside>
+ <section class="details">
+  <div class="card">
+   <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><p id="invoiceLabel">SELECTED INVOICE</p><h2 id="invoiceTitle">INV-20041 · Northstar Retail</h2></div><span class="tag red" id="priority">High priority</span></div>
+   <div class="summary" style="margin-top:16px">
+    <div class="metric"><small>Invoice amount</small><b id="amount">$48,000</b></div><div class="metric"><small>Financial exposure</small><b id="exposure">$48,000</b></div><div class="metric"><small>Root cause</small><b id="cause">Pricing Drift</b></div><div class="metric"><small>Assigned team</small><b id="team">Engineering</b></div>
+   </div>
+   <div class="tabs"><button class="tab active" data-tab="reconciliation">Reconciliation</button><button class="tab" data-tab="root">Root cause</button><button class="tab" data-tab="lineage">Lineage</button></div>
+   <div class="content" id="content"></div>
+  </div>
+  <div class="card govern" id="approval">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Governance decision</h2><span class="tag">Human review required</span></div>
+   <div class="split" style="margin-top:14px">
+    <div class="panel"><h3>Recommended path</h3><p id="recommendation">Engineering investigation</p><h3 style="margin-top:12px">Decision rationale</h3><p id="rationale">Exposure ≥ $5K and recent code change detected. Escalate for engineering review.</p></div>
+    <div class="panel"><h3>Decision controls</h3><p>Review the evidence and recommendation before recording a decision.</p><label for="comment" class="muted">Reviewer note</label><textarea id="comment" rows="3" style="display:block;width:100%;border:1px solid #dbe2ea;border-radius:8px;padding:10px;margin-top:5px;font:inherit" placeholder="Add approval rationale or review notes"></textarea></div>
+   </div>
+   <div class="actions"><button class="primary" id="approve">Approve escalation</button><button id="review">Request review</button><button id="reject">Reject recommendation</button></div>
+   <div id="status"></div>
+   <p class="muted">Demo-only actions. No invoice system or audit backend is connected.</p>
+  </div>
+  <div class="card"><h2>Audit trail</h2><p>Every decision is designed to remain reviewable and audit-ready.</p><div id="audit" class="muted">No decision recorded for this case yet.</div></div>
+ </section>
+</main>
+<script>
+const cases=[
+{id:"INV-20041",customer:"Northstar Retail",amount:48000,cause:"Pricing Drift",priority:"High",team:"Engineering",expected:"15%",actual:"10%",tax:"9.1%",rebate:"Missing",recent:true,commit:"a4f22d9"},
+{id:"INV-20452",customer:"Apex Distribution",amount:3200,cause:"Tax Issue",priority:"Medium",team:"Finance Ops",expected:"—",actual:"—",tax:"9.1%",rebate:"Applied",recent:false,commit:"—"},
+{id:"INV-20981",customer:"Vertex Systems",amount:9400,cause:"Rebate Issue",priority:"High",team:"Finance Ops",expected:"—",actual:"—",tax:"8.2%",rebate:"Missing",recent:true,commit:"c81d6a2"},
+{id:"INV-20331",customer:"Summit Partners",amount:1500,cause:"Vendor Deal",priority:"Low",team:"Finance Ops",expected:"—",actual:"—",tax:"8.2%",rebate:"Applied",recent:false,commit:"—"}];
+let current=cases[0],activeTab="reconciliation";
+const money=n=>"$"+n.toLocaleString("en-US");
+function renderQueue(){document.querySelector("#queue").innerHTML=cases.map(c=>`<button class="item ${c.id===current.id?"active":""}" data-id="${c.id}"><span class="amt">${money(c.amount)}</span><b>${c.id}</b><small>${c.customer}<br>${c.cause}</small><div style="margin-top:8px"><span class="tag ${c.priority==="High"?"red":""}">${c.priority}</span></div></button>`).join("");document.querySelectorAll(".item").forEach(b=>b.onclick=()=>{current=cases.find(c=>c.id===b.dataset.id);document.querySelector("#status").innerHTML="";document.querySelector("#audit").textContent="No decision recorded for this case yet.";render()})}
+function renderContent(){const c=current;const el=document.querySelector("#content");
+if(activeTab==="reconciliation"){el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Expected vs. actual</h3><span class="tag">Discrepancy detected</span></div><table class="table"><thead><tr><th>Field</th><th>Expected</th><th>Actual</th><th>Result</th></tr></thead><tbody><tr><td>Discount</td><td>${c.expected}</td><td class="bad">${c.actual}</td><td class="bad">Variance</td></tr><tr><td>Tax</td><td>8.2%</td><td class="bad">${c.tax}</td><td class="bad">Variance</td></tr><tr><td>Rebate</td><td>Applied</td><td class="${c.rebate==="Missing"?"bad":"good"}">${c.rebate}</td><td class="${c.rebate==="Missing"?"bad":"good"}">${c.rebate==="Missing"?"Missing":"Match"}</td></tr></tbody></table><div class="notice">Reconciliation identifies a billing variance. Confirm contract terms and source records before adjusting the invoice.</div>`}
+else if(activeTab==="root"){el.innerHTML=`<div class="split"><div class="panel"><h3>ARC analysis</h3><p><b>${c.cause} detected</b></p><p>The billed invoice differs from expected commercial or tax terms. The evidence points to a possible mismatch in the relevant billing workflow.</p><p>Confidence score: <b>92% · illustrative</b></p></div><div class="panel"><h3>Recommended next step</h3><p>Route to <b>${c.team}</b> for investigation and preserve the invoice evidence.</p><p>Financial exposure: <b>${money(c.amount)}</b></p><p class="muted">Agent explains evidence; financial calculations and policy rules remain deterministic.</p></div></div>`}
+else{el.innerHTML=`<div class="split"><div class="panel"><h3>Invoice-to-billing lineage</h3><div class="flow"><div class="node">Invoice ${c.id}</div><div class="arrow">↓</div><div class="node">Pricing Service</div><div class="arrow">↓</div><div class="node">Discount Engine</div><div class="arrow">↓</div><div class="node">SAP Billing</div></div></div><div class="panel"><h3>Recent code change</h3><p>Repository: <b>discount-service</b></p><p>Commit: <b>${c.commit}</b></p><p>Deployed: <b>${c.recent?"2 days ago":"No recent deployment identified"}</b></p><p class="muted">Correlation is not proof of causation. Verify the deployment and invoice evidence.</p></div></div>`}}
+function render(){const c=current;document.querySelector("#invoiceTitle").textContent=c.id+" · "+c.customer;document.querySelector("#amount").textContent=money(c.amount);document.querySelector("#exposure").textContent=money(c.amount);document.querySelector("#cause").textContent=c.cause;document.querySelector("#team").textContent=c.team;document.querySelector("#priority").textContent=c.priority+" priority";document.querySelector("#recommendation").textContent=c.amount>=5000?"Engineering investigation":"Finance adjustment";document.querySelector("#rationale").textContent=(c.amount>=5000?"Exposure ≥ $5K":"Exposure < $5K")+(c.recent?" and recent code change detected. Escalate for review.":"; route according to finance policy.");renderQueue();renderContent()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));renderContent()});
+function decide(action){const note=document.querySelector("#comment").value;const stamp=new Date().toLocaleString();document.querySelector("#status").innerHTML=`<div class="status"><b>${action}</b><br>Demo audit record created for ${current.id}.<br>Decision ID: AUD-${current.id.slice(-5)} · ${stamp}<br>Reviewer note: ${note||"None supplied"}</div>`;document.querySelector("#audit").textContent=`AUD-${current.id.slice(-5)} · ${action} · ${stamp} · Finance Ops User · Exposure ${money(current.amount)}`}
+document.querySelector("#approve").onclick=()=>decide("Escalation approved");document.querySelector("#review").onclick=()=>decide("Review requested");document.querySelector("#reject").onclick=()=>decide("Recommendation rejected");
+const params=new URLSearchParams(location.search);const requested=params.get("invoice");if(requested&&cases.some(c=>c.id===requested))current=cases.find(c=>c.id===requested);render();
+</script>
+</body></html>

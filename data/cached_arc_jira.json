@@ -1,0 +1,12 @@
+{
+  "INV-20041": {"kgService":"discount-service","kgRepository":"pricing-repository","codeChange":"a4f22d9","source":"cached-fallback","stale":false},
+  "INV-20452": {"kgService":"tax-engine","kgRepository":"tax-repository","codeChange":"b73c210","source":"cached-fallback","stale":false},
+  "INV-20981": {"kgService":"rebate-service","kgRepository":"rebate-repository","codeChange":"c81d6a2","source":"cached-fallback","stale":false},
+  "INV-20331": {"kgService":"deal-service","kgRepository":"deal-repository","codeChange":"d91f408","source":"cached-fallback","stale":true},
+  "INV-21567": {"kgService":"discount-service","kgRepository":"pricing-repository","codeChange":"e81f102","source":"cached-fallback","stale":false},
+  "INV-21892": {"kgService":"tax-engine","kgRepository":"tax-repository","codeChange":"f72d901","source":"cached-fallback","stale":false},
+  "INV-22103": {"kgService":"rebate-service","kgRepository":"rebate-repository","codeChange":"g63c817","source":"cached-fallback","stale":false},
+  "INV-22418": {"kgService":"deal-service","kgRepository":"deal-repository","codeChange":"h54b704","source":"cached-fallback","stale":true},
+  "INV-22745": {"kgService":"discount-service","kgRepository":"pricing-repository","codeChange":"i45a611","source":"cached-fallback","stale":false},
+  "INV-23011": {"kgService":"tax-engine","kgRepository":"tax-repository","codeChange":"j36z502","source":"cached-fallback","stale":false}
+}
