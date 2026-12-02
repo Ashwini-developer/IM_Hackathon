@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARC LedgerGuard — Executive Dashboard</title>
+<style>
+:root{--navy:#172b4d;--blue:#3b82f6;--bg:#f4f6fa;--ink:#172033;--muted:#667085;--line:#e3e8ef;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:24px clamp(18px,4vw,48px)}
+.brand{display:flex;align-items:center;gap:12px}.mark{background:#29466d;border-radius:10px;padding:10px;font-size:22px}
+.brand small{display:block;color:#cbd5e1}.headrow{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px}
+h1{font-size:27px;margin:0 0 4px}h2{font-size:17px;margin:0}p{margin:5px 0;color:var(--muted)}select,input,button{font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;background:white;color:var(--ink)}
+main{max-width:1400px;margin:auto;padding:24px;display:grid;gap:18px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 8px #162b4d08}
+.kpi label{display:block;color:var(--muted);font-size:12px}.kpi strong{font-size:30px;display:block;margin:8px 0}.delta{font-size:12px;color:#667085}
+.twocol{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.bars{display:grid;gap:13px;margin-top:18px}.barline{display:grid;grid-template-columns:120px 1fr 42px;align-items:center;gap:10px}.track{height:9px;background:#edf1f6;border-radius:10px;overflow:hidden}.fill{height:100%;border-radius:10px}
+.chart{width:100%;height:190px;margin-top:12px}.queues{display:grid;gap:14px;margin-top:18px}.qrow{display:flex;justify-content:space-between;gap:12px}.tag{font-size:11px;border-radius:20px;padding:4px 9px;background:#fff1dc;color:#9a5b00}.tag.red{background:#fee2e2;color:#b42318}.tag.green{background:#dcfce7;color:#166534}
+table{border-collapse:collapse;width:100%;margin-top:12px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase}td:last-child,th:last-child{text-align:right}
+a{color:#2563eb;text-decoration:none;font-weight:600}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.foot{color:var(--muted);font-size:12px;text-align:center;padding:10px}
+@media(max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}main{padding:14px}.barline{grid-template-columns:95px 1fr 36px}}
+@media(max-width:480px){.kpis{grid-template-columns:1fr 1fr}.kpi strong{font-size:24px}h1{font-size:22px}th,td{padding:9px 5px;font-size:11px}}
+</style></head>
+<body>
+<header>
+  <div class="brand"><div class="mark">◈</div><div><b>ARC LedgerGuard</b><small>Finance Operations · Invoice Governance</small></div></div>
+  <div class="headrow"><div><h1>Executive Dashboard</h1><div style="color:#cbd5e1">Invoice exceptions, financial exposure and governed decisions</div></div>
+  <select id="period" aria-label="Reporting period"><option>Last 30 days</option><option>Last 7 days</option><option>Last 90 days</option></select></div>
+</header>
+<main>
+  <section class="kpis">
+    <div class="card kpi"><label>Open disputes</label><strong>184</strong><span class="delta">↑ 12% vs previous period</span></div>
+    <div class="card kpi"><label>Financial exposure</label><strong>$2.4M</strong><span class="delta">↑ 8.4% vs previous period</span></div>
+    <div class="card kpi"><label>Escalations</label><strong>28</strong><span class="delta">Engineering / leadership review</span></div>
+    <div class="card kpi"><label>Approval SLA</label><strong>94%</strong><span class="delta">Within target response time</span></div>
+  </section>
+  <section class="twocol">
+    <div class="card"><div class="sectionhead"><div><h2>Financial exposure trend</h2><p>Potential disputed value · illustrative data</p></div><span class="tag">USD</span></div>
+      <svg class="chart" viewBox="0 0 620 210" role="img" aria-label="Exposure trend rising and falling across the month"><g stroke="#e8edf4"><path d="M45 25H610M45 75H610M45 125H610M45 175H610"/></g><g fill="#667085" font-size="12"><text x="4" y="29">$3M</text><text x="4" y="79">$2M</text><text x="4" y="129">$1M</text><text x="13" y="179">$0</text></g><path d="M45 115 L125 95 L205 108 L285 67 L365 78 L445 47 L525 62 L610 34 L610 175 L45 175Z" fill="#3b82f6" opacity=".1"/><path d="M45 115 L125 95 L205 108 L285 67 L365 78 L445 47 L525 62 L610 34" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#3b82f6"><circle cx="45" cy="115" r="5"/><circle cx="125" cy="95" r="5"/><circle cx="205" cy="108" r="5"/><circle cx="285" cy="67" r="5"/><circle cx="365" cy="78" r="5"/><circle cx="445" cy="47" r="5"/><circle cx="525" cy="62" r="5"/><circle cx="610" cy="34" r="5"/></g><g fill="#667085" font-size="11" text-anchor="middle"><text x="45" y="199">Nov 3</text><text x="125" y="199">Nov 7</text><text x="205" y="199">Nov 11</text><text x="285" y="199">Nov 15</text><text x="365" y="199">Nov 19</text><text x="445" y="199">Nov 23</text><text x="525" y="199">Nov 27</text><text x="610" y="199">Dec 1</text></g></svg>
+      <div class="sectionhead"><span class="delta">Peak exposure: $2.8M</span><b>Current: $2.4M</b></div>
+    </div>
+    <div class="card"><h2>Root cause distribution</h2><p>184 open disputes</p><div class="bars">
+      <div class="barline"><span>Vendor Deal</span><div class="track"><div class="fill" style="width:42%;background:#64748b"></div></div><b>42%</b></div>
+      <div class="barline"><span>Pricing Drift</span><div class="track"><div class="fill" style="width:28%;background:#3b82f6"></div></div><b>28%</b></div>
+      <div class="barline"><span>Tax Issues</span><div class="track"><div class="fill" style="width:18%;background:#d97706"></div></div><b>18%</b></div>
+      <div class="barline"><span>Rebate Issues</span><div class="track"><div class="fill" style="width:12%;background:#8b5cf6"></div></div><b>12%</b></div>
+    </div></div>
+  </section>
+  <section class="twocol">
+    <div class="card"><h2>Priority queue</h2><p>Ownership of open disputes</p><div class="queues">
+      <div><div class="qrow"><span>High risk</span><b>34</b></div><div class="track"><div class="fill" style="width:18.5%;background:#dc2626"></div></div></div>
+      <div><div class="qrow"><span>Finance action</span><b>97</b></div><div class="track"><div class="fill" style="width:52.7%;background:#d97706"></div></div></div>
+      <div><div class="qrow"><span>Engineering</span><b>53</b></div><div class="track"><div class="fill" style="width:28.8%;background:#3b82f6"></div></div></div>
+    </div><p style="margin-top:14px">28 escalations are included in the queue.</p></div>
+    <div class="card"><div class="sectionhead"><div><h2>Recent code-change correlations</h2><p>Potential links for investigation</p></div><span class="tag">Review</span></div>
+      <div style="padding:16px 0;border-bottom:1px solid var(--line)"><b>discount-service · a4f22d9</b><p>Pricing discrepancy · 2 days after deployment</p><span class="tag red">High</span></div>
+      <div style="padding:16px 0"><b>tax-engine · b73c210</b><p>Tax calculation mismatch · 4 days after deployment</p><span class="tag">Medium</span></div>
+      <p>Correlation is a signal for investigation, not proof of causation.</p>
+    </div>
+  </section>
+  <section class="card"><div class="sectionhead"><div><h2>Invoice exceptions</h2><p>Open dispute queue · select an invoice to investigate</p></div><select id="cause"><option>All causes</option><option>Pricing Drift</option><option>Tax Issue</option><option>Rebate Issue</option><option>Vendor Deal</option></select></div>
+    <table><thead><tr><th>Invoice / Customer</th><th>Root cause</th><th>Exposure</th><th>Priority</th><th></th></tr></thead><tbody id="cases"></tbody></table>
+  </section>
+  <div class="foot">ARC LedgerGuard · Executive Dashboard · Illustrative demo data</div>
+</main>
+<script>
+const data=[["INV-20041","Northstar Retail","Pricing Drift","$48,000","High"],["INV-20452","Apex Distribution","Tax Issue","$3,200","Medium"],["INV-20981","Vertex Systems","Rebate Issue","$9,400","High"],["INV-20331","Summit Partners","Vendor Deal","$1,500","Low"],["INV-20774","Meridian Cloud","Pricing Drift","$67,000","High"],["INV-21005","BluePeak Services","Tax Issue","$18,500","Medium"]];
+function render(){const f=document.querySelector("#cause").value;document.querySelector("#cases").innerHTML=data.filter(r=>f==="All causes"||r[2]===f).map(r=>`<tr><td><b>${r[0]}</b><br><span class="delta">${r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td><td><span class="tag ${r[4]==="High"?"red":""}">${r[4]}</span></td><td><a href="invoice-investigation.html?invoice=${r[0]}">Investigate →</a></td></tr>`).join("")}
+document.querySelector("#cause").addEventListener("change",render);render();
+</script>
+</body></html>
